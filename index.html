@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PERFORMANCE BOOSTER</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#061321;color:white;font-family:Arial,sans-serif}
+header{padding:25px;text-align:center;background:#0a2034;border-bottom:2px solid #087dff}
+h1{color:#168cff;margin:0;letter-spacing:2px}
+header p{color:#20d6ad;margin-bottom:0}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:18px}
+nav button,.action{background:#102b43;color:white;border:1px solid #087dff;padding:12px 18px;border-radius:9px;cursor:pointer}
+nav button.active,.action{background:#087dff}
+main{max-width:1000px;margin:auto;padding:20px}
+h2{color:#20d6ad}
+.panel{background:#0c2033;border:1px solid #16476a;border-radius:14px;padding:20px;margin-bottom:18px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.metric{background:#102b43;padding:18px;border-radius:10px;text-align:center}
+.metric strong{display:block;font-size:25px;color:#20d6ad;margin-top:10px}
+.action{font-size:16px;margin:8px 5px 8px 0}
+button:hover{filter:brightness(1.2)}
+.page{display:none}.page.active{display:block}
+.note{color:#a9c1d5;font-size:13px}
+footer{text-align:center;color:#7894aa;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>⚡ PERFORMANCE BOOSTER</h1>
+<p>OTIMIZE. MONITORE. JOGUE MELHOR.</p>
+</header>
+
+<nav>
+<button class="active" onclick="showPage('performance',this)">PERFORMANCE</button>
+<button onclick="showPage('wallpaper',this)">WALLPAPER</button>
+<button onclick="showPage('ai',this)">BOOSTER AI</button>
+<button onclick="showPage('feedback',this)">FEEDBACK</button>
+</nav>
+
+<main>
+<section id="performance" class="page active">
+<div class="panel">
+<h2>MONITORAMENTO DO PC</h2>
+<p class="note">Conecte o programa auxiliar para consultar os dados reais do computador.</p>
+<div class="metrics">
+<div class="metric">CPU<strong>--</strong><span class="note">Aguardando conexão</span></div>
+<div class="metric">GPU<strong>--</strong><span class="note">Aguardando conexão</span></div>
+<div class="metric">RAM<strong>--</strong><span class="note">Aguardando conexão</span></div>
+<div class="metric">DISCO<strong>--</strong><span class="note">Aguardando conexão</span></div>
+</div>
+</div>
+<div class="panel">
+<h2>OTIMIZAÇÃO</h2>
+<p>Analise seu computador antes de realizar melhorias.</p>
+<button class="action" onclick="alert('A análise real será ativada na integração com o Windows.')">⚡ OTIMIZAR TUDO</button>
+<p class="note">Nenhum arquivo será apagado nesta versão de demonstração.</p>
+</div>
+<div class="panel">
+<h2>FERRAMENTAS</h2>
+<button class="action" onclick="alert('Ferramenta em desenvolvimento.')">GAME (TESTE)</button>
+<button class="action" onclick="alert('Diagnóstico em desenvolvimento.')">DIAGNÓSTICO</button>
+<button class="action" onclick="alert('Central de ajuda em desenvolvimento.')">AJUDA</button>
+</div>
+</section>
+
+<section id="wallpaper" class="page">
+<div class="panel">
+<h2>WALLPAPER</h2>
+<p>Encontre e personalize seus próximos wallpapers.</p>
+<input id="wallSearch" placeholder="Pesquisar wallpapers..." style="padding:12px;width:100%;border-radius:8px">
+<button class="action" onclick="alert('A galeria será conectada em uma próxima versão.')">PESQUISAR</button>
+</div>
+</section>
+
+<section id="ai" class="page">
+<div class="panel">
+<h2>BOOSTER AI</h2>
+<p>Seu assistente inteligente para PC, jogos e wallpapers.</p>
+<p class="note">A conexão com a inteligência artificial será adicionada futuramente.</p>
+<input placeholder="Escreva sua mensagem..." style="padding:12px;width:100%;border-radius:8px">
+<button class="action" onclick="alert('O assistente será conectado futuramente.')">ENVIAR</button>
+</div>
+</section>
+
+<section id="feedback" class="page">
+<div class="panel">
+<h2>FEEDBACK</h2>
+<p>Ajude a melhorar o PERFORMANCE BOOSTER!</p>
+<select id="type" style="padding:10px;width:100%">
+<option>Sugestão</option><option>Problema ou erro</option><option>Avaliação</option>
+</select>
+<br><br>
+<textarea id="message" placeholder="Escreva sua mensagem..." style="padding:12px;width:100%;height:110px"></textarea>
+<button class="action" onclick="alert('O envio de feedback será conectado futuramente.')">ENVIAR FEEDBACK</button>
+</div>
+</section>
+</main>
+
+<footer>PERFORMANCE BOOSTER © 2026</footer>
+
+<script>
+function showPage(id,button){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+button.classList.add('active');
+}
+</script>
+</body>
+</html>
