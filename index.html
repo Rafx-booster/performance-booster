@@ -1,8 +1,7 @@
-
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
+<!-- saved from url=(0061)file:///C:/Users/Rafael%20Falcomer/Downloads/index%20(1).html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PERFORMANCE BOOSTER</title>
 <style>
@@ -32,31 +31,29 @@ footer{text-align:center;color:#7894aa;padding:25px}
 <h1>⚡ PERFORMANCE BOOSTER</h1>
 <p>OTIMIZE. MONITORE. JOGUE MELHOR.</p>
 </header>
-
 <nav>
 <button class="active" onclick="showPage('performance',this)">PERFORMANCE</button>
 <button onclick="showPage('wallpaper',this)">WALLPAPER</button>
 <button onclick="showPage('ai',this)">BOOSTER AI</button>
 <button onclick="showPage('feedback',this)">FEEDBACK</button>
 </nav>
-
 <main>
 <section id="performance" class="page active">
 <div class="panel">
 <h2>MONITORAMENTO DO PC</h2>
-<p class="note">Conecte o programa auxiliar para consultar os dados reais do computador.</p>
+<p class="note" id="connectionStatus">Aguardando conexão com o programa auxiliar local. Mantenha a janela dele aberta.</p>
 <div class="metrics">
-<div class="metric">CPU<strong>--</strong><span class="note">Aguardando conexão</span></div>
-<div class="metric">GPU<strong>--</strong><span class="note">Aguardando conexão</span></div>
-<div class="metric">RAM<strong>--</strong><span class="note">Aguardando conexão</span></div>
-<div class="metric">DISCO<strong>--</strong><span class="note">Aguardando conexão</span></div>
+<div class="metric">CPU<strong id="cpuValue">--</strong><span class="note" id="cpuNote">Aguardando dados</span></div>
+<div class="metric">GPU<strong id="gpuValue">--</strong><span class="note" id="gpuNote">Aguardando dados</span></div>
+<div class="metric">RAM<strong id="ramValue">--</strong><span class="note" id="ramNote">Aguardando dados</span></div>
+<div class="metric">DISCO<strong id="diskValue">--</strong><span class="note" id="diskNote">Aguardando dados</span></div>
 </div>
 </div>
 <div class="panel">
 <h2>OTIMIZAÇÃO</h2>
 <p>Analise seu computador antes de realizar melhorias.</p>
-<button class="action" onclick="alert('A análise real será ativada na integração com o Windows.')">⚡ OTIMIZAR TUDO</button>
-<p class="note">Nenhum arquivo será apagado nesta versão de demonstração.</p>
+<button class="action" onclick="alert('A análise e as otimizações reais serão ativadas em uma integração futura com o Windows. Nenhuma alteração foi feita no computador.')">⚡ OTIMIZAR TUDO</button>
+<p class="note">Esta versão apenas monitora os dados disponíveis. Ela não apaga nem altera seus arquivos.</p>
 </div>
 <div class="panel">
 <h2>FERRAMENTAS</h2>
@@ -65,7 +62,6 @@ footer{text-align:center;color:#7894aa;padding:25px}
 <button class="action" onclick="alert('Central de ajuda em desenvolvimento.')">AJUDA</button>
 </div>
 </section>
-
 <section id="wallpaper" class="page">
 <div class="panel">
 <h2>WALLPAPER</h2>
@@ -74,7 +70,6 @@ footer{text-align:center;color:#7894aa;padding:25px}
 <button class="action" onclick="alert('A galeria será conectada em uma próxima versão.')">PESQUISAR</button>
 </div>
 </section>
-
 <section id="ai" class="page">
 <div class="panel">
 <h2>BOOSTER AI</h2>
@@ -84,7 +79,6 @@ footer{text-align:center;color:#7894aa;padding:25px}
 <button class="action" onclick="alert('O assistente será conectado futuramente.')">ENVIAR</button>
 </div>
 </section>
-
 <section id="feedback" class="page">
 <div class="panel">
 <h2>FEEDBACK</h2>
@@ -98,16 +92,42 @@ footer{text-align:center;color:#7894aa;padding:25px}
 </div>
 </section>
 </main>
-
 <footer>PERFORMANCE BOOSTER © 2026</footer>
-
 <script>
 function showPage(id,button){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-button.classList.add('active');
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ button.classList.add('active');
 }
+const metricUrl='http://127.0.0.1:8765/metrics';
+function setMetric(id,value,note){
+ document.getElementById(id+'Value').textContent=value;
+ document.getElementById(id+'Note').textContent=note;
+}
+async function updateMetrics(){
+ const status=document.getElementById('connectionStatus');
+ try{
+  const response=await fetch(metricUrl,{cache:'no-store'});
+  if(!response.ok) throw new Error('HTTP '+response.status);
+  const data=await response.json();
+  if(data.connected!==true) throw new Error('Monitor local indisponível');
+  status.textContent='Monitor local conectado • atualização automática';
+  if(typeof data.cpu==='number') setMetric('cpu',data.cpu.toFixed(1)+'%','Uso do processador');
+  else setMetric('cpu','--','Dado ainda indisponível');
+  if(typeof data.ram==='number') setMetric('ram',data.ram.toFixed(1)+'%',(typeof data.ramUsedGb==='number'&&typeof data.ramTotalGb==='number'?data.ramUsedGb.toFixed(1)+' / '+data.ramTotalGb.toFixed(1)+' GB':'Uso da memória'));
+  else setMetric('ram','--','Dado ainda indisponível');
+  if(typeof data.gpu==='number' && data.gpu>1) setMetric('gpu',data.gpu.toFixed(1)+'%','Uso gráfico informado pelo monitor');
+  else setMetric('gpu','--','Dado ainda não identificado');
+  if(typeof data.disk==='number') setMetric('disk',data.disk.toFixed(1)+'%','Uso do disco');
+  else setMetric('disk','--','Dado ainda indisponível');
+ }catch(error){
+  status.textContent='Aguardando conexão com o programa auxiliar local. Mantenha a janela dele aberta.';
+ }
+}
+updateMetrics();
+setInterval(updateMetrics,3000);
 </script>
-</body>
-</html>
+
+
+</body></html>
